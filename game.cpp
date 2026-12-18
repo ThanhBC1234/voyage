@@ -9,6 +9,17 @@ void clearscreen()
         system("clear");
     #endif
 }
+ll getinput(string s)
+{
+    ll n = s.size();
+    if(n >= 18) return -1;
+    for(int i = 0;i<n;i++)
+    {
+        if(s[i] < 48 || s[i] > 57) return -1;
+    }
+    ll k = stoll(s);
+    return k;
+}
 void pausescreen()
 {
     cout << "\nPress Enter to go back...";
@@ -34,13 +45,22 @@ void game1()
 {
     printheader("GAME 1: GUESSING NUMBER");
     cout << "Choose the number range you want to guess\n";
-    cout << "The range need to >= 10, enter 0 to return menu\n";
-    ll range; cin >> range;
+    cout << "The range need to >= 10 and <= 1e17, enter 0 to return menu\n";
+    string r;
+    if(!(cin >> r)) return;
+    ll range = getinput(r);
+    while(range == -1)  // make check vaild pls
+    {
+        cout << "Bro try to destroy my game but can't, hahahahaha noob. Choose another number pls\n";
+        if(!(cin >> r)) return;
+        range = getinput(r);
+    }
     if(range == 0) return;
     while(range < 10)
     {
         cout << "The range too small, choose another range (or 0 to exit): ";
-        cin >> range;
+        if(!(cin >> r)) return;
+        range = getinput(r);
         if(range == 0) return;
     }
     ll k = 1+min(20LL,range);
@@ -53,10 +73,19 @@ void game1()
     while(true)
     {
         cout << "Attempt #" << d + 1 << " - Enter your guess: ";
-        ll guess; cin >> guess;
+        string s;
+        if(!(cin >> s)) return;
+        ll guess;
+        guess = getinput(s);
+        while(guess == -1) // make check vaild pls
+        {
+            cout << "Bro try to destroy my game but can't, hahahahaha noob. Choose another number pls\n";
+            if(!(cin >> s)) return;
+            guess = getinput(s);
+        }
         if(guess == 0)
         {
-            cout << "\n You gave up, hahahahaha noob! The secret number was: " << guess_num << "\n";
+            cout << "\n You give up, hahahahaha noob! The secret number was: " << guess_num << "\n";
             pausescreen();
             return;
         }
@@ -81,6 +110,10 @@ void game1()
         }
     }
 }
+void game2()
+{
+
+}
 int main()
 {
     srand(time(0));
@@ -90,10 +123,18 @@ int main()
         cout << "What would you like to play? Press the key:\n\n";
         cout << "[0] Tutorial\n";
         cout << "[1] Guessing Number\n";
+        //cout << "[2] Connect 4";
         cout << "[9] Quit\n\n";
         cout << "Your choice: ";
-        ll choice;
-        cin >> choice;
+        string c;
+        if(!(cin >> c)) return 0;
+        ll choice = getinput(c);
+        while(choice == -1) // make check vaild pls
+        {
+            cout << "Bro try to destroy my game but can't, hahahahaha noob. Choose another number pls\n";
+            if(!(cin >> c)) return 0;
+            choice = getinput(c);
+        }
         switch (choice){
             case 0:
                 tutorial();
@@ -102,6 +143,9 @@ int main()
             case 1:
                 game1();
                 break;
+            //case 2:
+                //game2();
+                //break;
             case 9:
                 clearscreen();
                 cout << "Goodbye! Thanks for playing.\n";
