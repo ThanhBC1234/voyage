@@ -19,5 +19,4 @@ It is the game hub where you can play game exactly in console. My game hub inclu
 - Enjoy it !!!! 
 
 ## Built with
-C++ , little AI for fixing bugs
-I used AI for fixing bug and build game 2 logically
+C++ , little AI for fixing bugs 
