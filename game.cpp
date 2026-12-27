@@ -232,7 +232,7 @@ int main()
             case 9:
                 clearscreen();
                 cout << "Goodbye! Thanks for playing.\n";
-                break;
+                return 0;
             default :
                 cout << "Invalid choice! Please try again bro. \n";
                 pausescreen();
