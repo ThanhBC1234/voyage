@@ -5,7 +5,7 @@ It is the game hub where you can play game exactly in console. My game hub inclu
 <img width="1107" height="623" alt="Screenshot 2026-12-19 231055" src="https://github.com/user-attachments/assets/bb06f441-224d-48cd-8e28-5d6ee566e0c8" />
 
 ## Try it
-[Download GameHub.exe](https://github.com/ThanhBC1234/voyage/releases/latest) (Windows only), then double-click it to play.
+[Download GameHub.exe](https://github.com/ThanhBC1234/voyage/releases/latest) then double-click it to play.
 
 If Windows shows a warning, click "More info" → "Run anyway".
 
